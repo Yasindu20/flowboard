@@ -34,8 +34,8 @@ form.
 ```bash
 cp .env.local.example .env.local
 ```
-Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from
-**Project Settings → API** in Supabase.
+Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+from **Project Settings → API** in Supabase.
 
 ### 5. Install and run
 ```bash
@@ -48,8 +48,16 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The fastest path: push this to a GitHub repo, then import it in
 [Vercel](https://vercel.com) (free tier is fine to start). Add the same two
-environment variables in the Vercel project settings. Every push to `main`
-auto-deploys.
+environment variables (`NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) under **Settings → Environment
+Variables** in the Vercel project, then trigger a redeploy. These `NEXT_PUBLIC_`
+values are inlined at build time, so they must be present *before* the build
+runs — add them first, then deploy. Every push to `main` auto-deploys.
+
+> **Getting a `404: NOT_FOUND` on your Vercel URL?** That's Vercel serving its
+> platform 404 because the build produced no deployment — almost always a
+> failed build. Open the deployment's **Build Logs** in Vercel to see the real
+> error, set the two environment variables above, and redeploy.
 
 ## Roadmap — where to go from here
 
@@ -101,4 +109,3 @@ lib/supabase.ts          → Supabase client
 types/index.ts            → shared TypeScript types
 supabase/schema.sql       → full database schema + RLS policies
 ```
-hi
